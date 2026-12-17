@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { getWebflowThemeCssForIframe } from '../theme.js'
 
@@ -142,8 +142,6 @@ function withNavBridge(html, activeHref) {
 export default function WebflowPage({ html, pageKey, onReady }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const [isIframeLoaded, setIsIframeLoaded] = useState(false)
-
   useEffect(() => {
     function onMessage(ev) {
       const data = ev.data
@@ -155,11 +153,6 @@ export default function WebflowPage({ html, pageKey, onReady }) {
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
   }, [navigate])
-
-  useEffect(() => {
-    // Reset loading state when html or pageKey changes
-    setIsIframeLoaded(false)
-  }, [html, pageKey])
 
   const srcDoc = useMemo(() => {
     if (!html) return null
@@ -183,11 +176,7 @@ export default function WebflowPage({ html, pageKey, onReady }) {
         key={pageKey}
         title="Webflow Page"
         onLoad={() => {
-          // Small delay to ensure the content is actually painted
-          setTimeout(() => {
-            setIsIframeLoaded(true)
-            if (onReady) onReady()
-          }, 100)
+          if (onReady) onReady()
         }}
         style={{ 
           width: '100vw', 
@@ -195,8 +184,6 @@ export default function WebflowPage({ html, pageKey, onReady }) {
           border: 0, 
           margin: 0, 
           display: 'block',
-          opacity: isIframeLoaded ? 1 : 0,
-          transition: 'opacity 0.6s ease-in-out',
           position: 'absolute',
           top: 0,
           left: 0

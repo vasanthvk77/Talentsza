@@ -29,14 +29,13 @@ function WebflowRoute({ pathName, paramsKind }) {
     }
   }, [])
 
-  const handleReady = () => {
-    // Content is ready in the iframe, we can stop the global loading
-    setTimeout(() => {
-      if (isMounted.current) stopLoading()
-    }, 100)
-  }
+  const handleReady = () => {}
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      if (isMounted.current) stopLoading()
+    }, 2000)
+
     const run = async () => {
       setHtml(null) // Clear previous content immediately
       startLoading()
@@ -65,6 +64,7 @@ function WebflowRoute({ pathName, paramsKind }) {
     }
 
     run()
+    return () => clearTimeout(timer)
   }, [url, startLoading, stopLoading])
 
   if (!html) return null
