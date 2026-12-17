@@ -141,6 +141,26 @@
           height: 350px !important;
         }
       }
+      /* Career Outcomes (desktop): the cards are stacked and slide up on scroll */
+      @media (min-width: 992px) {
+        .project-height {
+          height: 320vh;
+        }
+        div:has(> [data-outcome]) {
+          display: grid;
+        }
+        .project-one-image-wrap:has(> [data-outcome]) {
+          grid-template: 100% / 100%;
+        }
+        [data-outcome] {
+          grid-area: 1 / 1;
+          position: static;
+          transition: transform 0.2s ease-out;
+        }
+        [data-outcome]:not([data-outcome="0"]) {
+          transform: translateY(100%);
+        }
+      }
       .project-one-image {
         height: 100% !important;
         object-fit: cover !important;
@@ -653,7 +673,7 @@
                           Industry-Focused Training Programs
                         </div>
                         <div>
-                          Specialized training in Technical Skills, Medical Coding, and Soft Skills aligned with current market demand.
+                          Specialized training in Technical Skills and Soft Skills aligned with current market demand.
                         </div>
                       </div>
                     </div>
@@ -818,7 +838,7 @@
                     class="service-one-wrap w-inline-block"
                     ><div class="home-one-service-text-wrap">
                       <div style="opacity: 0" class="home-one-service-text">
-                        Comprehensive training in Technical Skills, Medical Coding, and Soft Skills aligned with current industry demands.
+                        Comprehensive training in Technical Skills and Soft Skills aligned with current industry demands.
                       </div>
                     </div>
                     <div class="service-one-heading-wrap">
@@ -868,7 +888,7 @@
                               Training Programs 
                             </div>
                             <div class="home-one-service-text two">
-                              Comprehensive training in Technical Skills, Medical Coding, and Soft Skills aligned with current industry demands.
+                              Comprehensive training in Technical Skills and Soft Skills aligned with current industry demands.
                             </div>
                           </div>
                           <div
@@ -899,98 +919,6 @@
                           src="/webflow-pages/assets/TrainingPrograms.jpg"
                           loading="lazy"
                           alt="service-img-02"
-                          class="service-one-image"
-                        />
-                      </div></div
-                  ></a>
-                </div>
-                <div role="listitem" class="service-one w-dyn-item">
-                  <a
-                    data-w-id="aa8c28b1-5c6b-2155-df4f-2486fefb32a7"
-                    class="service-one-wrap w-inline-block"
-                    ><div class="home-one-service-text-wrap">
-                      <div style="opacity: 0" class="home-one-service-text">
-                        Interactive events designed to enhance problem-solving, innovation, and practical knowledge.
-                      </div>
-                    </div>
-                    <div class="service-one-heading-wrap">
-                      <div class="service-one-contents">
-                        <img
-                          src="https://cdn.prod.website-files.com/6944f1597ac277b25076ccab/69a18049856b05e6278d8180_secondary-left-icon.svg"
-                          loading="lazy"
-                          style="
-                            display: block;
-                            -webkit-transform: translate3d(-60px, 0, 0)
-                              scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                              skew(0, 0);
-                            -moz-transform: translate3d(-60px, 0, 0)
-                              scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                              skew(0, 0);
-                            -ms-transform: translate3d(-60px, 0, 0)
-                              scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                              skew(0, 0);
-                            transform: translate3d(-60px, 0, 0) scale3d(1, 1, 1)
-                              rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
-                            opacity: 0;
-                          "
-                          alt="secondary-left-icon"
-                          class="service-one-icon"
-                        />
-                        <div
-                          style="
-                            -webkit-transform: translate3d(0px, 0, 0)
-                              scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                              skew(0, 0);
-                            -moz-transform: translate3d(0px, 0, 0)
-                              scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                              skew(0, 0);
-                            -ms-transform: translate3d(0px, 0, 0)
-                              scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                              skew(0, 0);
-                            transform: translate3d(0px, 0, 0) scale3d(1, 1, 1)
-                              rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
-                          "
-                          class="service-one-title-number-wrap"
-                        >
-                          <div class="service-one-title-wrap">
-                            <div
-                              style="color: rgba(255, 255, 255, 0.4)"
-                              class="service-one-title"
-                            >
-                              Hackathons & Workshops 
-                            </div>
-                            <div class="home-one-service-text two">
-                              Interactive events designed to enhance problem-solving, innovation, and practical knowledge.
-                            </div>
-                          </div>
-                          <div
-                            style="color: rgba(255, 255, 255, 0.4)"
-                            class="service-one-number"
-                          >
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        style="
-                          -webkit-transform: translate3d(0, -30%, 0)
-                            scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                            skew(0, 0);
-                          -moz-transform: translate3d(0, -30%, 0)
-                            scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                            skew(0, 0);
-                          -ms-transform: translate3d(0, -30%, 0)
-                            scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0)
-                            skew(0, 0);
-                          transform: translate3d(0, -30%, 0) scale3d(1, 1, 1)
-                            rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);
-                          opacity: 0;
-                        "
-                        class="service-one-image-wrap"
-                      >
-                        <img
-                          src="/webflow-pages/assets/hackathon.jpg"
-                          loading="lazy"
-                          alt="service-img-03"
                           class="service-one-image"
                         />
                       </div></div
@@ -1278,7 +1206,7 @@
                       <div class="service-one-wrap">
                         <div class="home-one-service-text-wrap">
                           <div class="home-one-service-text">
-                            Comprehensive training in Technical Skills, Medical Coding, and Soft Skills aligned with current industry demands.
+                            Comprehensive training in Technical Skills and Soft Skills aligned with current industry demands.
                           </div>
                         </div>
                         <div class="service-one-heading-wrap">
@@ -1295,7 +1223,7 @@
                                   Training Programs     
                                 </div>
                                 <div class="home-one-service-text two">
-                                  Comprehensive training in Technical Skills, Medical Coding, and Soft Skills aligned with current industry demands.
+                                  Comprehensive training in Technical Skills and Soft Skills aligned with current industry demands.
                                 </div>
                               </div>
                               <div class="service-one-number"></div>
@@ -1306,50 +1234,6 @@
                               src="/webflow-pages/assets/TrainingPrograms.jpg"
                               loading="lazy"
                               alt="service-img-02"
-                              class="service-one-image"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="slide-two w-slide">
-                <div class="service-one-list-wrap w-dyn-list">
-                  <div role="list" class="service-one-list w-dyn-items">
-                    <div role="listitem" class="service-one w-dyn-item">
-                      <div class="service-one-wrap">
-                        <div class="home-one-service-text-wrap">
-                          <div class="home-one-service-text">
-                           Interactive events designed to enhance problem-solving, innovation, and practical knowledge.
-                          </div>
-                        </div>
-                        <div class="service-one-heading-wrap">
-                          <div class="service-one-contents">
-                            <img
-                              src="https://cdn.prod.website-files.com/6944f1597ac277b25076ccab/69a18049856b05e6278d8180_secondary-left-icon.svg"
-                              loading="lazy"
-                              alt="secondary-left-icon"
-                              class="service-one-icon"
-                            />
-                            <div class="service-one-title-number-wrap">
-                              <div class="service-one-title-wrap">
-                                <div class="service-one-title">
-                                 Hackathons & Workshops
-                                </div>
-                                <div class="home-one-service-text two">
-                                  Interactive events designed to enhance problem-solving, innovation, and practical knowledge.
-                                </div>
-                              </div>
-                              <div class="service-one-number"></div>
-                            </div>
-                          </div>
-                          <div class="service-one-image-wrap">
-                            <img
-                              src="/webflow-pages/assets/hackathon.jpg"
-                              loading="lazy"
-                              alt="service-img-03"
                               class="service-one-image"
                             />
                           </div>
@@ -1751,9 +1635,9 @@
                   style="opacity: 0"
                   class="project-one-date-wrapper display-none-991"
                 >
-                  <div class="project-one-date _01">Latest Updates</div>
-                  <div class="project-one-date _02">Latest Updates</div>
-                  <div class="project-one-date _03">Latest Updates</div>
+                  <div class="project-one-date" data-outcome="0">Latest Updates</div>
+                  <div class="project-one-date" data-outcome="1">Latest Updates</div>
+                  <div class="project-one-date" data-outcome="2">Latest Updates</div>
                 </div>
               </div>
               <div class="project-one display-none-991">
@@ -1763,16 +1647,13 @@
                     style="opacity: 0"
                     class="project-one-desc-wrap"
                   >
-                    <div class="project-one-desc _01">
-                      We don’t just deliver training—we create career outcomes. Explore our latest success stories, program highlights into real-world opportunities.
-                    </div>
-                    <div class="project-one-desc _02">
+                    <div class="project-one-desc" data-outcome="0">
                       Real-time internship opportunities designed to bridge the gap between academic learning and industry expectations, helping candidates gain practical experience and confidence.
                     </div>
-                    <div class="project-one-desc _03">
+                    <div class="project-one-desc" data-outcome="1">
                       End-to-end guidance for students aspiring to pursue higher education in India and abroad, aligned with long-term career goals and international opportunities.
                     </div>
-                    <div class="project-one-desc _04">
+                    <div class="project-one-desc" data-outcome="2">
                       From communication, aptitude, and interview readiness, we prepare candidates to confidently step into professional roles and succeed in their careers.
                     </div>
                   </div>
@@ -1784,22 +1665,17 @@
                 >
                   <div class="project-one-image-wrap">
                     <img
-                      src="/webflow-pages/assets/medical-coding-01.jpg"
-                      loading="lazy"
-                      alt="project-01"
-                      class="project-one-image _01"
-                    /><img
                       src="/webflow-pages/assets/INDUSTRY-EXPOSURE-02.jpeg"
                       alt="project-02"
-                      class="project-one-image _02"
+                      class="project-one-image" data-outcome="0"
                     /><img
                       src="/webflow-pages/assets/CareerPathways.jpeg"
                       alt="project-03"
-                      class="project-one-image _03"
+                      class="project-one-image" data-outcome="1"
                     /><img
                       src="/webflow-pages/assets/softskill-04.png"
                       alt="project-04"
-                      class="project-one-image _04"
+                      class="project-one-image" data-outcome="2"
                     />
                   </div>
                 </div>
@@ -1809,12 +1685,11 @@
                     style="opacity: 0"
                     class="project-one-title-wrap"
                   >
-                    <div class="project-one-title _01">Medical Coding Training & Placement</div>
-                    <div class="project-one-title _02">
-                      Internship & Industry Exposure Program
+                    <div class="project-one-title" data-outcome="0">
+                      Industry Exposure Program
                     </div>
-                    <div class="project-one-title _03">Global Education & Career</div>
-                    <div class="project-one-title _04">Soft Skills & Software Training</div>
+                    <div class="project-one-title" data-outcome="1">Global Education & Career</div>
+                    <div class="project-one-title" data-outcome="2">Soft Skills & Software Training</div>
                   </div>
                   <!-- <div
                     data-w-id="4ed3d0c4-87c9-fdd8-f9c1-c8bdee19c68e"
@@ -1869,62 +1744,6 @@
                       <div role="listitem" class="project-one w-dyn-item">
                         <div class="project-one-image-wrap">
                           <img
-                            src="/webflow-pages/assets/medical-coding-01.jpg"
-                            loading="lazy"
-                            alt="project-01"
-                            class="project-one-image"
-                          />
-                        </div>
-                        <div class="project-one-title-wrap">
-                          <div class="project-one-title">Medical Coding Training & Placement</div>
-                        </div>
-                        <div class="project-one-desc-wrap">
-                          <div class="project-one-desc">
-                           A specialized program focused on equipping learners with in-demand medical coding skills, combined with hands-on training and dedicated placement support in the healthcare industry.
-                          </div>
-                        </div>
-                        <!-- <div class="button-wrap">
-                          <a
-                            href="project/hr-solutions.html"
-                            data-wf--button--variant="white-bg"
-                            data-w-id="8932a183-40ec-c216-e8b4-670b55f18dc8"
-                            class="button-link w-inline-block"
-                            ><div
-                              class="button-hover-overlay w-variant-a5f868ad-bc85-023e-3422-a627daa9b2ef"
-                            ></div>
-                            <div
-                              class="button-text-wrapper w-variant-a5f868ad-bc85-023e-3422-a627daa9b2ef"
-                            >
-                              <div class="button-text-wrap">
-                                <div class="button-text">Read More</div>
-                                <div class="button-text-hover">Read More</div>
-                              </div>
-                            </div>
-                            <div
-                              class="button-arrow-wrapper w-variant-a5f868ad-bc85-023e-3422-a627daa9b2ef"
-                            >
-                              <div class="button-arrow-wrap">
-                                <img
-                                  src="https://cdn.prod.website-files.com/6944f1597ac277b25076ccab/696f63876d24cb09a16150a7_button-arrow.svg"
-                                  loading="lazy"
-                                  width="20"
-                                  height="20"
-                                  alt="button-arrow"
-                                  class="button-arrow"
-                                />
-                              </div></div
-                          ></a>
-                        </div> -->
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slide w-slide">
-                  <div class="project-one-list-wrap w-dyn-list">
-                    <div role="list" class="project-one-list w-dyn-items">
-                      <div role="listitem" class="project-one w-dyn-item">
-                        <div class="project-one-image-wrap">
-                          <img
                             src="/webflow-pages/assets/INDUSTRY-EXPOSURE-02.jpeg"
                             loading="lazy"
                             alt="project-02"
@@ -1933,7 +1752,7 @@
                         </div>
                         <div class="project-one-title-wrap">
                           <div class="project-one-title">
-                            Internship & Industry Exposure Program
+                            Industry Exposure Program
                           </div>
                         </div>
                         <div class="project-one-desc-wrap">
@@ -4267,6 +4086,36 @@
     <!-- Career Advisor Contact Form Popup -->
     <div data-include="/webflow-pages/components/contact-form-popup.html"></div>
   <script src="/webflow-pages/js/include-loader.js"></script>
+  <script>
+    // Career Outcomes: slide from one card to the next while the section is pinned.
+    (function () {
+      var section = document.querySelector('.project-height');
+      var pinned = section && section.querySelector('.project-one-sticky');
+      var items = section ? Array.from(section.querySelectorAll('[data-outcome]')) : [];
+      if (!pinned || !items.length) return;
+
+      var cards = Math.max.apply(null, items.map(function (el) { return +el.dataset.outcome; })) + 1;
+      var SLIDE = 0.4; // share of each step spent sliding; the rest holds the card still
+
+      function update() {
+        var box = section.getBoundingClientRect();
+        var travel = box.height - pinned.offsetHeight;
+        if (travel <= 0) return;
+        var step = Math.min(1, Math.max(0, -box.top / travel)) * cards;
+        var current = 0;
+        for (var n = 1; n < cards; n++) {
+          current += Math.min(1, Math.max(0, (step - n) / SLIDE + 0.5));
+        }
+        items.forEach(function (el) {
+          el.style.transform = 'translateY(' + (el.dataset.outcome - current) * 100 + '%)';
+        });
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const counters = document.querySelectorAll(".ts-js-counter");
