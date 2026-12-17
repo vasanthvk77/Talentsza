@@ -1,12 +1,27 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 
 const LoadingContext = createContext();
+
+// Show the animation at least this long so it doesn't flicker on instant loads
+const MIN_LOADING_MS = 400;
 
 export const LoadingProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
 
-  const startLoading = useCallback(() => setIsLoading(true), []);
-  const stopLoading = useCallback(() => setIsLoading(false), []);
+  const startedAt = useRef(0);
+  const hideTimer = useRef(null);
+
+  const startLoading = useCallback(() => {
+    clearTimeout(hideTimer.current);
+    startedAt.current = performance.now();
+    setIsLoading(true);
+  }, []);
+
+  const stopLoading = useCallback(() => {
+    const remaining = MIN_LOADING_MS - (performance.now() - startedAt.current);
+    clearTimeout(hideTimer.current);
+    hideTimer.current = setTimeout(() => setIsLoading(false), Math.max(0, remaining));
+  }, []);
 
   return (
     <LoadingContext.Provider value={{ isLoading, startLoading, stopLoading }}>

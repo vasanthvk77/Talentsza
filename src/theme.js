@@ -532,6 +532,92 @@ export function getThemeGlobalOverridesCss() {
       opacity: 0.1 !important;
       flex-shrink: 0 !important;
     }
+
+    /* Menu labels must stay on one line ("About Us", "Our Blog") */
+    .nav-link, .nav-text {
+      white-space: nowrap !important;
+    }
+
+    /* Keep the hero tall enough for its content on short laptop screens */
+    @media (min-width: 992px) {
+      .hero-one-slider {
+        height: max(98vh, 766px) !important;
+      }
+    }
+
+    /* Global Responsive Consistency Overrides */
+    html, body {
+      max-width: 100% !important;
+      overflow-x: clip !important;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    img, video, svg {
+      max-width: 100%;
+    }
+
+    .w-container,
+    .container,
+    .container-large {
+      max-width: 100% !important;
+    }
+
+    @media (max-width: 991px) {
+      .w-layout-grid,
+      .team-one-grid {
+        gap: 24px !important;
+      }
+
+      .marquee-section {
+        padding: 40px 0 !important;
+        width: 100% !important;
+        left: auto !important;
+        right: auto !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      h1, .heading-style-h1 {
+        font-size: clamp(28px, 7.5vw, 42px) !important;
+        line-height: 1.15 !important;
+        word-break: break-word;
+      }
+
+      h2, .heading-style-h2 {
+        font-size: clamp(24px, 6vw, 34px) !important;
+        line-height: 1.2 !important;
+      }
+
+      h3, .heading-style-h3 {
+        font-size: clamp(20px, 5vw, 28px) !important;
+        line-height: 1.25 !important;
+      }
+
+      .team-one-grid,
+      .footer-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .section-gap {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+      }
+
+      .marquee-text {
+        font-size: clamp(36px, 10vw, 64px) !important;
+        margin: 0 24px !important;
+      }
+
+      .marquee-img {
+        width: 36px !important;
+        height: 36px !important;
+      }
+    }
   `
 }
 

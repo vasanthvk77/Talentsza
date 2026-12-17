@@ -1,17 +1,18 @@
 import { HashRouter, Routes, Route, useLocation, useParams } from 'react-router-dom'
-import { useEffect, useMemo, useState, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import WebflowPage from './webflow/WebflowPage'
-import { getWebflowHtmlUrl, loadWebflowHtml } from './webflow/webflowPages'
+import { getWebflowHtmlUrl, loadWebflowHtml, prefetchMenuPages } from './webflow/webflowPages'
 import { LoadingProvider, useLoading } from './utils/LoadingContext'
 import LoadingScreen from './components/LoadingScreen'
+
+// Never keep the loading screen up longer than this, even on a bad connection
+const MAX_LOADING_MS = 8000
 
 function WebflowRoute({ pathName, paramsKind }) {
   const { slug } = useParams()
   const location = useLocation()
-  const { startLoading, stopLoading } = useLoading()
+  const { stopLoading } = useLoading()
   const [html, setHtml] = useState(null)
-  const [error, setError] = useState(false)
-  const isMounted = useRef(true)
 
   // Determine the effective path name or params
   const effectivePathName = pathName || location.pathname
@@ -22,50 +23,36 @@ function WebflowRoute({ pathName, paramsKind }) {
     return getWebflowHtmlUrl(effectivePathName)
   }, [effectivePathName, paramsKind, slug])
 
-  useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
-
-  const handleReady = () => {}
+  const handleReady = useCallback(() => {
+    stopLoading()
+    prefetchMenuPages()
+  }, [stopLoading])
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (isMounted.current) stopLoading()
-    }, 2000)
+    let cancelled = false
 
     const run = async () => {
       setHtml(null) // Clear previous content immediately
-      startLoading()
-      setError(false)
-
+      let loaded
       try {
         if (!url) throw new Error('No url')
-        const loaded = await loadWebflowHtml(url)
-        if (isMounted.current) {
-          setHtml(loaded)
-        }
+        loaded = await loadWebflowHtml(url)
       } catch (err) {
         console.error('Failed to load page:', err)
         try {
-          const notFoundUrl = getWebflowHtmlUrl('/404')
-          const loaded404 = await loadWebflowHtml(notFoundUrl)
-          if (isMounted.current) {
-            setHtml(loaded404)
-            setError(true)
-          }
+          loaded = await loadWebflowHtml(getWebflowHtmlUrl('/404'))
         } catch {
-          if (isMounted.current) setHtml('<h1>404 Not Found</h1>')
+          loaded = '<h1>404 Not Found</h1>'
         }
-        if (isMounted.current) stopLoading()
       }
+      if (!cancelled) setHtml(loaded)
     }
 
     run()
-    return () => clearTimeout(timer)
-  }, [url, startLoading, stopLoading])
+    return () => {
+      cancelled = true
+    }
+  }, [url])
 
   if (!html) return null
 
@@ -73,13 +60,16 @@ function WebflowRoute({ pathName, paramsKind }) {
 }
 
 function AppContent() {
-  const { isLoading, startLoading } = useLoading()
+  const { isLoading, startLoading, stopLoading } = useLoading()
   const location = useLocation()
 
   // Immediately start loading when navigation begins
   useEffect(() => {
     startLoading()
-  }, [location.pathname, startLoading])
+    // The page hides the loader when it is ready; this is only a safety net.
+    const timer = setTimeout(stopLoading, MAX_LOADING_MS)
+    return () => clearTimeout(timer)
+  }, [location.pathname, startLoading, stopLoading])
 
   return (
     <>

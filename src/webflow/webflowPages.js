@@ -10,7 +10,9 @@ function normalizePathname(p) {
 }
 
 export function getWebflowHtmlUrl(pathname, params = {}) {
-  const normalized = normalizePathname(pathname)
+  // Without a pathname only the dynamic lookup below applies; it must not
+  // fall back to '/', or every service/team page would open the home page.
+  const normalized = pathname ? normalizePathname(pathname) : null
 
   // Static pages
   switch (normalized) {
@@ -68,9 +70,9 @@ export function getWebflowHtmlUrl(pathname, params = {}) {
   return null
 }
 
-export async function loadWebflowHtml(url) {
+async function fetchWebflowHtml(url) {
   const absoluteUrl = new URL(url, window.location.origin).href
-  const res = await fetch(absoluteUrl + `?cb=${Date.now()}`, { cache: 'no-store' })
+  const res = await fetch(absoluteUrl, { cache: 'no-cache' })
   if (!res.ok) {
     throw new Error(`Failed to load Webflow HTML: ${url} (${res.status})`)
   }
@@ -82,5 +84,31 @@ export async function loadWebflowHtml(url) {
   }
   
   return transformWebflowHtml(rawHtml)
+}
+
+// Each page is downloaded once per visit, then served from memory.
+const htmlCache = new Map()
+
+export function loadWebflowHtml(url) {
+  if (!htmlCache.has(url)) {
+    const request = fetchWebflowHtml(url)
+    htmlCache.set(url, request)
+    // Don't remember failures, so the page can be retried.
+    request.catch(() => htmlCache.delete(url))
+  }
+  return htmlCache.get(url)
+}
+
+/** Download a page in the background so that opening it later is instant. */
+export function prefetchWebflowPage(href) {
+  const [, kind, slug] = href.match(/^\/(team|service|project|post)\/([^/?#]+)/) || []
+  const url = getWebflowHtmlUrl(href, { kind, slug })
+  if (url) loadWebflowHtml(url).catch(() => {})
+}
+
+const MENU_PAGES = ['/', '/about-us', '/courses', '/services', '/blog', '/contact']
+
+export function prefetchMenuPages() {
+  MENU_PAGES.forEach(prefetchWebflowPage)
 }
 

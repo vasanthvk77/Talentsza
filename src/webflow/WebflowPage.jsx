@@ -1,6 +1,8 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { getWebflowThemeCssForIframe } from '../theme.js'
+import { useDesignScale } from './useDesignScale.js'
+import { prefetchWebflowPage } from './webflowPages.js'
 
 const MARQUEE_ITEMS = [
   'We Are Hiring',
@@ -123,6 +125,24 @@ function withNavBridge(html, activeHref) {
         e.preventDefault();
         parent.postMessage({ type: 'talentsza-nav', href: href }, '*');
       }, true);
+
+      // Start downloading a page as soon as its link is hovered or touched
+      function prefetchLink(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+        if (a) parent.postMessage({ type: 'talentsza-prefetch', href: a.getAttribute('href') }, '*');
+      }
+      document.addEventListener('mouseover', prefetchLink, { passive: true });
+      document.addEventListener('touchstart', prefetchLink, { passive: true });
+
+      // Tell the app the page can be shown: HTML parsed and header/footer inserted.
+      // Images further down keep loading without holding up the page.
+      (function checkReady() {
+        if (document.readyState === 'loading' || document.querySelector('[data-include]')) {
+          setTimeout(checkReady, 30);
+          return;
+        }
+        parent.postMessage({ type: 'talentsza-ready' }, '*');
+      })();
     </script>
   `
 
@@ -142,17 +162,24 @@ function withNavBridge(html, activeHref) {
 export default function WebflowPage({ html, pageKey, onReady }) {
   const navigate = useNavigate()
   const location = useLocation()
+  const scale = useDesignScale()
+  const iframeRef = useRef(null)
   useEffect(() => {
     function onMessage(ev) {
       const data = ev.data
-      if (!data || data.type !== 'talentsza-nav') return
+      if (!data || ev.source !== iframeRef.current?.contentWindow) return
+      if (data.type === 'talentsza-ready') {
+        onReady?.()
+        return
+      }
       if (!data.href || typeof data.href !== 'string') return
-      navigate(data.href)
+      if (data.type === 'talentsza-nav') navigate(data.href)
+      if (data.type === 'talentsza-prefetch') prefetchWebflowPage(data.href)
     }
 
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [navigate])
+  }, [navigate, onReady])
 
   const srcDoc = useMemo(() => {
     if (!html) return null
@@ -173,14 +200,14 @@ export default function WebflowPage({ html, pageKey, onReady }) {
       position: 'relative'
     }}>
       <iframe
+        ref={iframeRef}
         key={pageKey}
         title="Webflow Page"
-        onLoad={() => {
-          if (onReady) onReady()
-        }}
         style={{ 
-          width: '100vw', 
-          height: '100vh', 
+          width: `${100 / scale}%`,
+          height: `${100 / scale}%`,
+          transform: scale === 1 ? 'none' : `scale(${scale})`,
+          transformOrigin: 'top left',
           border: 0, 
           margin: 0, 
           display: 'block',
