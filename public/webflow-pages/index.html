@@ -122,29 +122,44 @@
         }
       }
 
-      /* Responsive Career Outcomes Image Height */
-      .project-one-image-wrap {
-        height: 500px !important;
-      }
+      /* Career Outcomes image: sized to the screen instead of a fixed tall box */
       @media (max-width: 991px) {
         .project-one-image-wrap {
-          height: 450px !important;
-        }
-      }
-      @media (max-width: 767px) {
-        .project-one-image-wrap {
-          height: 400px !important;
-        }
-      }
-      @media (max-width: 479px) {
-        .project-one-image-wrap {
-          height: 350px !important;
+          height: auto !important;
+          aspect-ratio: 4 / 3;
+          max-height: 60vh;
         }
       }
       /* Career Outcomes (desktop): the cards are stacked and slide up on scroll */
       @media (min-width: 992px) {
         .project-height {
           height: 320vh;
+        }
+        /* Pin the whole block just below the fixed header, centred in the space left */
+        .project-one-sticky {
+          top: 111px !important;
+          height: calc(100vh - 111px) !important;
+        }
+        .project-one-wrap {
+          justify-content: center !important;
+          gap: clamp(16px, 3vh, 40px);
+        }
+        .project-one-heading-wrap .heading-title.big {
+          font-size: clamp(56px, 9vh, 100px) !important;
+          line-height: 1.1 !important;
+        }
+        .project-one {
+          align-items: center !important;
+        }
+        .project-one-right-column {
+          padding-top: 0 !important;
+          justify-content: center !important;
+        }
+        .project-one-left-column {
+          align-items: center !important;
+        }
+        .project-one-image-wrap {
+          height: clamp(260px, calc(100vh - 111px - 260px), 500px) !important;
         }
         div:has(> [data-outcome]) {
           display: grid;
